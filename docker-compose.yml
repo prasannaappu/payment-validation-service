@@ -10,6 +10,27 @@ services:
       - "5432:5432"
     volumes:
       - pvs_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pvs_user -d pvs_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pvs:
+    build: .
+    container_name: pvs-app
+    ports:
+      - "8081:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/pvs_db
+      SPRING_DATASOURCE_USERNAME: pvs_user
+      SPRING_DATASOURCE_PASSWORD: pvs_local_password
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRINGDOC_SWAGGER_UI_ENABLED: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   pvs_data:

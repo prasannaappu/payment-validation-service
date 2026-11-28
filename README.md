@@ -68,3 +68,50 @@ mvn clean test
 =======
 # payment-validation-service
 >>>>>>> 953587991de6c04260ed143ecb75c7a69e184a69
+
+
+
+
+## Run with Docker Compose
+
+### Prerequisites
+- Docker Desktop
+- Git
+
+### Start the services
+
+```bash
+docker compose up -d --build
+```
+
+### Check running containers
+
+```bash
+docker compose ps
+```
+
+### Stop the services
+
+```bash
+docker compose down
+```
+
+### Swagger API Documentation
+
+http://localhost:8081/swagger-ui/index.html
+
+### API Endpoint
+
+POST /api/v1/validations
+
+Example request:
+
+```json
+{
+  "customerId": "CUST1001",
+  "amount": 1500.00,
+  "currency": "INR",
+  "paymentMethod": "UPI",
+  "idempotencyKey": "PAY-1001"
+}
+```
