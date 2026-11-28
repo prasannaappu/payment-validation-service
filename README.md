@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # Payment Validation Service (PVS)
 
@@ -64,3 +65,6 @@ http://localhost:8080/swagger-ui/index.html
 ```bash
 mvn clean test
 ```
+=======
+# payment-validation-service
+>>>>>>> 953587991de6c04260ed143ecb75c7a69e184a69
