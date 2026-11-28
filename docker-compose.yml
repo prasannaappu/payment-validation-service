@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pvs-postgres
+    environment:
+      POSTGRES_DB: pvs_db
+      POSTGRES_USER: pvs_user
+      POSTGRES_PASSWORD: pvs_local_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pvs_data:/var/lib/postgresql/data
+
+volumes:
+  pvs_data:
